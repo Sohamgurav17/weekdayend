@@ -1,0 +1,71 @@
+<html>
+	<head>
+		<title> Greeting App </title>
+		<style>
+			* { font-size: 50px; text-align: center; }
+			body { background-color: lightblue; }
+			h1 { background-color: black; color: white; }
+		</style>
+
+		<script>
+			function show(event)
+			{
+				event.preventDefault();
+
+				let name = document.getElementById("name");
+				let msg = document.getElementById("msg");
+
+				if (name.value === "") {
+					alert("Name cannot be empty");
+					name.focus();
+					msg.innerHTML = "";
+					return;
+				}
+
+				if (name.value.trim() === "") {
+					alert("Name cannot be blank spaces");
+					name.focus();
+					name.value = "";
+					msg.innerHTML = "";
+					return;
+				}
+
+				if (!name.value.match(/^[A-Za-z ]+$/)) {
+					alert("Name should contain only alphabets and spaces");
+					name.focus();
+					name.value = "";
+					msg.innerHTML = "";
+					return;
+				}
+
+				let d = new Date();
+				let hr = d.getHours();
+				let day = d.getDay();  // Sunday = 0, Monday = 1, ..., Saturday = 6
+
+				let greeting = "";
+				if (hr < 12)
+					greeting = "Good Morning";
+				else if (hr < 16)
+					greeting = "Good Afternoon";
+				else
+					greeting = "Good Evening";
+
+				let dayType = (day === 0 || day === 6) ? "It's the weekend!" : "It's a weekday.";
+
+				msg.innerHTML = `${greeting} ${name.value}.<br/>${dayType}`;
+			}
+		</script>
+	</head>
+
+	<body>
+		<br/>
+		<h1> Greeting App </h1>
+		<br/>
+		<form onsubmit="show(event)">
+			<input type="text" id="name" placeholder="Enter Name"/>
+			<br/><br/>
+			<input type="submit" />
+		</form>
+		<h2 id="msg"></h2>
+	</body>
+</html>
